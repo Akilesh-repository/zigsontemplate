@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Zigson</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fff;
+            overflow-x: hidden;
+            color: #333;
+        }
+
+        /* ===== NAVBAR (MOBILE RESPONSIVE) ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            width: 100%;
+            background: white;
+            padding: 1rem 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            box-sizing: border-box;
+            height: 60px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: #d63031;
+            flex-shrink: 0;
+            min-width: fit-content;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 3.5rem;
+            align-items: center;
+            flex: 1;
+            justify-content: center;
+            margin: 0;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #666;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: all 0.3s;
+            position: relative;
+            white-space: nowrap;
+            padding-bottom: 8px;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: #d63031;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover { 
+            color: #d63031; 
+        }
+
+        .nav-link:hover::after { 
+            width: 100%; 
+        }
+
+        .nav-link.active {
+            color: #d63031;
+        }
+
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .contact-btn {
+            background: #d63031;
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 2px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 8px rgba(214, 48, 49, 0.2);
+            flex-shrink: 0;
+            margin-left: 1rem;
+            white-space: nowrap;
+            min-width: fit-content;
+        }
+
+        .contact-btn:hover {
+            background: #c71f1f;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(214, 48, 49, 0.3);
+        }
+
+        /* ===== HAMBURGER MENU ===== */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1002;
+            background: none;
+            border: none;
+            padding: 4px;
+            margin: 0;
+            flex-shrink: 0;
+            width: 30px;
+            height: 30px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hamburger span {
+            width: 24px;
+            height: 3px;
+            background: #333;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+            display: block;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+        /* ===== HERO BANNER ===== */
+        .hero-banner {
+            margin-top: 60px;
+            height: 70vh;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.4) 100%),
+                        url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&h=600&fit=crop') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(30px); }
+        }
+
+        .hero-content {
+            max-width: 800px;
+            z-index: 2;
+            position: relative;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            letter-spacing: -1.5px;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            line-height: 1.7;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ===== ABOUT SECTION ===== */
+        .about-section {
+            padding: 100px 5%;
+            background: linear-gradient(135deg, #fff 0%, #f9f9f9 100%);
+        }
+
+        .about-container {
+            max-width: 1350px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .about-image {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(214, 48, 49, 0.15);
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-100px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.8s ease;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            z-index: 10;
+        }
+
+        .play-button:hover {
+            transform: translate(-50%, -50%) scale(1.1);
+            box-shadow: 0 15px 40px rgba(214, 48, 49, 0.3);
+        }
+
+        .play-button i {
+            font-size: 2rem;
+            color: #d63031;
+            margin-left: 5px;
+        }
+
+        .about-content {
+            animation: slideInRight 0.8s ease-out;
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(100px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .about-content h2 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: #1a1a1a;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            letter-spacing: -1px;
+        }
+
+        .about-content .red-line {
+            width: 80px;
+            height: 4px;
+            background: #d63031;
+            margin-bottom: 2rem;
+            border-radius: 2px;
+        }
+
+        .about-content p {
+            font-size: 1rem;
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-highlight {
+            background: #f0f0f0;
+            padding: 20px;
+            border-left: 4px solid #d63031;
+            margin: 2rem 0;
+            border-radius: 8px;
+        }
+
+        .about-highlight p {
+            font-size: 1rem;
+            color: #333;
+            font-weight: 500;
+            margin: 0;
+        }
+
+        /* ===== FEATURES SECTION ===== */
+        .features-section {
+            padding: 100px 5%;
+            background: white;
+        }
+
+        .features-container {
+            max-width: 1350px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-title h2 {
+            font-size: 3rem;
+            font-weight: 900;
+            color: #1a1a1a;
+            margin-bottom: 1rem;
+            letter-spacing: -0.5px;
+        }
+
+        .section-title p {
+            font-size: 1rem;
+            color: #888;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 2px solid transparent;
+            animation: scaleIn 0.6s ease-out;
+        }
+
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .feature-card:nth-child(1) { animation-delay: 0.1s; }
+        .feature-card:nth-child(2) { animation-delay: 0.2s; }
+        .feature-card:nth-child(3) { animation-delay: 0.3s; }
+
+        .feature-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 60px rgba(214, 48, 49, 0.15);
+            border-color: #d63031;
+        }
+
+        .feature-icon {
+            font-size: 4rem;
+            color: #d63031;
+            margin-bottom: 1rem;
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: #1a1a1a;
+            margin-bottom: 1rem;
+            transition: color 0.3s;
+        }
+
+        .feature-card:hover h3 {
+            color: #d63031;
+        }
+
+        .feature-card p {
+            font-size: 0.95rem;
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* ===== STATS SECTION ===== */
+        .stats-section {
+            padding: 100px 5%;
+            background: linear-gradient(135deg, #d63031 0%, #c71f1f 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 12s ease-in-out infinite;
+        }
+
+        .stats-container {
+            max-width: 1350px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .stat-item {
+            text-align: center;
+            animation: scaleIn 0.6s ease-out;
+        }
+
+        .stat-item:nth-child(1) { animation-delay: 0.1s; }
+        .stat-item:nth-child(2) { animation-delay: 0.2s; }
+        .stat-item:nth-child(3) { animation-delay: 0.3s; }
+        .stat-item:nth-child(4) { animation-delay: 0.4s; }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.95;
+            font-weight: 500;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%);
+            color: #ccc;
+            padding: 60px 5%;
+            position: relative;
+        }
+
+        .footer-content {
+            max-width: 1350px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-column h4 {
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            color: #d63031;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-column ul li a {
+            color: #999;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 0.85rem;
+        }
+
+        .footer-column ul li a:hover {
+            color: #d63031;
+            transform: translateX(5px);
+        }
+
+        .footer-column p {
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #999;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        .social-link {
+            width: 36px;
+            height: 36px;
+            background: rgba(214, 48, 49, 0.15);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #d63031;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-link:hover {
+            background: #d63031;
+            color: white;
+            transform: translateY(-5px) rotate(360deg);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 2rem;
+            text-align: center;
+            color: #666;
+            font-size: 0.8rem;
+        }
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .about-container { grid-template-columns: 1fr; }
+            .hero-content h1 { font-size: 2.5rem; }
+            .nav-menu { gap: 2rem; }
+        }
+
+        @media (max-width: 768px) {
+            /* Navbar Mobile */
+            .navbar {
+                padding: 0.8rem 10px;
+                height: auto;
+                justify-content: space-between;
+            }
+            
+            .logo { 
+                font-size: 1.2rem; 
+            }
+            
+            .hamburger { 
+                display: flex !important;
+            }
+            
+            .contact-btn {
+                display: none !important;
+            }
+            
+            .nav-menu { 
+                display: none;
+                position: fixed;
+                top: 60px;
+                left: 0;
+                right: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                gap: 0;
+                padding: 10px 0;
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+                border-bottom: 3px solid #d63031;
+                max-height: calc(100vh - 60px);
+                overflow-y: auto;
+                z-index: 999;
+                box-sizing: border-box;
+                margin: 0;
+            }
+            
+            .nav-menu.active { 
+                display: flex !important;
+            }
+            
+            .nav-link { 
+                padding: 14px 16px;
+                border-bottom: 1px solid #f0f0f0;
+                display: block;
+                width: 100%;
+                color: #333;
+                font-size: 0.9rem;
+            }
+            
+            .nav-link::after { 
+                display: none; 
+            }
+            
+            .nav-link.active {
+                background: #f5f5f5;
+                color: #d63031;
+                border-left: 4px solid #d63031;
+                padding-left: 12px;
+            }
+
+            /* Hero Section Mobile */
+            .hero-banner { 
+                height: 100vh;
+                min-height: 100vh;
+                margin-top: 60px;
+                padding: 0 20px;
+            }
+            .hero-content h1 { font-size: 2rem; }
+            .hero-content p { font-size: 1rem; }
+
+            /* About Section Mobile */
+            .about-section { padding: 50px 20px; }
+            .about-container { 
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .about-image { 
+                height: 280px;
+                border-radius: 15px;
+            }
+            .about-content h2 { font-size: 2rem; }
+            .red-line { width: 60px; }
+            .about-content p { font-size: 0.95rem; }
+
+            /* Features Mobile */
+            .features-section { padding: 50px 20px; }
+            .section-title h2 { font-size: 1.8rem; }
+            .section-title p { font-size: 0.9rem; }
+            .features-grid { 
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .feature-card { 
+                padding: 2rem;
+            }
+            .feature-icon { font-size: 3rem; }
+            .feature-card h3 { font-size: 1.3rem; }
+            .feature-card p { font-size: 0.9rem; }
+
+            /* Stats Mobile */
+            .stats-section { padding: 50px 20px; }
+            .stats-container { 
+                grid-template-columns: repeat(2, 1fr);
+                gap: 25px;
+            }
+            .stat-number { font-size: 2.5rem; }
+            .stat-label { font-size: 0.9rem; }
+
+            
+
+        @media (max-width: 480px) {
+            .navbar { padding: 0.8rem 10px; }
+            .logo { font-size: 1.1rem; }
+            .hamburger { display: flex !important; }
+            .hamburger span { width: 20px; height: 2.5px; }
+
+            .hero-banner { 
+                height: 100vh;
+                min-height: 100vh;
+                padding: 0 15px;
+            }
+            .hero-content h1 { 
+                font-size: 1.6rem; 
+                margin-bottom: 1rem;
+            }
+            .hero-content p { font-size: 0.9rem; }
+
+            .about-section { padding: 40px 15px; }
+            .about-image { height: 220px; }
+            .about-content h2 { font-size: 1.6rem; }
+            .about-highlight { padding: 15px; }
+
+            .features-section { padding: 40px 15px; }
+            .section-title h2 { font-size: 1.6rem; }
+            .features-grid { grid-template-columns: 1fr; }
+            .feature-card { padding: 1.5rem; }
+            .feature-icon { font-size: 2.5rem; }
+            .feature-card h3 { font-size: 1.1rem; }
+            .feature-card p { font-size: 0.85rem; }
+
+            .stats-section { padding: 40px 15px; }
+            .stats-container { grid-template-columns: repeat(2, 1fr); }
+            .stat-number { font-size: 2rem; }
+            .stat-label { font-size: 0.85rem; }
+
+            .footer { padding: 30px 15px 15px; }
+        }
+
+        @media (max-width: 360px) {
+            .navbar { padding: 0.8rem 8px; }
+            .logo { font-size: 1rem; }
+            .hamburger span { width: 18px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar">
+        <div class="logo">ZIGSON</div>
+        <div class="nav-menu" id="navMenu">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="about.html" class="nav-link active">About Us</a>
+            <a href="feature_lisitng.html" class="nav-link">Feature Listings</a>
+            <a href="contact.html" class="nav-link">Contact Us</a>
+        </div>
+        <button class="contact-btn" id="contactBtn">+ CONTACT US</button>
+        <button class="hamburger" id="hamburger" type="button">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <!-- ===== HERO BANNER ===== -->
+    <section class="hero-banner">
+        <div class="hero-content">
+            <h1>About Zigson</h1>
+            <p>Revolutionizing Real Estate with Innovation & Trust</p>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT SECTION ===== -->
+    <section class="about-section">
+        <div class="about-container">
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=500&h=600&fit=crop" alt="About Zigson">
+                <div class="play-button">
+                    <i class="fas fa-play"></i>
+                </div>
+            </div>
+            <div class="about-content">
+                <h2>Our Story</h2>
+                <div class="red-line"></div>
+                <p>Founded in 2015, Zigson has been a pioneer in transforming the real estate industry with cutting-edge technology and exceptional customer service.</p>
+                <p>Our mission is to make real estate accessible, transparent, and beneficial to everyone. We believe in building lasting relationships with our clients.</p>
+                <div class="about-highlight">
+                    <p>"We don't just sell properties, we build dreams and create communities."</p>
+                </div>
+                <p>With over 10,000 successful transactions and a team of dedicated professionals, we continue to redefine excellence in real estate.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FEATURES SECTION ===== -->
+    <section class="features-section">
+        <div class="features-container">
+            <div class="section-title">
+                <h2>Why Choose Zigson</h2>
+                <p>We offer comprehensive solutions tailored to your real estate needs</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3>Premium Properties</h3>
+                    <p>Handpicked properties in prime locations with verified ownership and documentation.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Secure Transactions</h3>
+                    <p>Transparent and secure transactions with legal expertise and complete buyer protection.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>24/7 Support</h3>
+                    <p>Dedicated customer support available round the clock to assist you throughout your journey.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== STATS SECTION ===== -->
+    <section class="stats-section">
+        <div class="stats-container">
+            <div class="stat-item">
+                <div class="stat-number">10K+</div>
+                <div class="stat-label">Successful Transactions</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">50K+</div>
+                <div class="stat-label">Happy Customers</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">500+</div>
+                <div class="stat-label">Active Properties</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">15+</div>
+                <div class="stat-label">Years of Excellence</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>About Zigson</h4>
+                <p>Premium real estate solutions trusted by thousands of homeowners and investors nationwide.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="feature_lisitng.html">Featured Listing</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="#">Buying Guide</a></li>
+                    <li><a href="#">Selling Tips</a></li>
+                    <li><a href="#">Market Report</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>Contact</h4>
+                <p>info@zigson.com</p>
+                <p>+1 (800) 123-4567</p>
+                <p>123 Real Estate Ave, CA 90210</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 Zigson Real Estate. All rights reserved. | Privacy Policy | Terms of Service</p>
+        </div>
+    </footer>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        // Get elements
+        const hamburgerBtn = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const contactBtn = document.getElementById('contactBtn');
+
+        // HAMBURGER CLICK - OPEN/CLOSE MENU
+        hamburgerBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            hamburgerBtn.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // CLICK ON LINKS - CLOSE MENU
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                hamburgerBtn.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // CLICK OUTSIDE - CLOSE MENU
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.navbar')) {
+                hamburgerBtn.classList.remove('active');
+                navMenu.classList.remove('active');
+            }
+        });
+
+        // CONTACT BUTTON NAVIGATION
+        contactBtn.addEventListener('click', function() {
+            window.location.href = 'contact.html';
+        });
+
+        // AUTO HIGHLIGHT CURRENT PAGE
+        navLinks.forEach(link => {
+            if (link.href === window.location.href) {
+                link.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>
+
